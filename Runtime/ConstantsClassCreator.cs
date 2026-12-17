@@ -36,7 +36,7 @@ namespace KszUtil
             AppendLine(builder, "/// <summary>", tab);
             AppendLine(builder, $"/// {classInfo} ", tab);
             AppendLine(builder, "/// </summary> ", tab);
-            AppendLine(builder, $"public enum {className}", tab);
+            AppendLine(builder, $"public static class {className}", tab);
             AppendLine(builder, "{", tab++);
 
             //入力された定数とその値のペアを書き出していく
@@ -54,32 +54,32 @@ namespace KszUtil
                 }
 
                 //上記で判定した型と定数名を入力
-                AppendLine(builder, $@"  {RemoveInvalidChars(key)} ,", tab);
+                AppendLine(builder, $@"public static string  {RemoveInvalidChars(key)} = ""{RemoveInvalidChars(key).ToLower()}"";", tab);
             }
 
             AppendLine(builder, "}", --tab);
 
-            AppendLine(builder, $"public static class {className}Extension", tab);
-            AppendLine(builder, "{", tab++);
-            AppendLine(builder, $"public static string ToPath(this {className} evalue)", tab);
-            AppendLine(builder, "{", tab++);
-
-            AppendLine(builder, "switch(evalue)", tab);
-            AppendLine(builder, "{", tab++);
-
-            //入力された定数とその値のペアを書き出していく
-            foreach (var key in valueList)
-            {
-                if (string.IsNullOrEmpty(key)) continue;
-                //数字だけのkeyだったらスルー
-                if (Regex.IsMatch(key, @"^[0-9]+$")) continue;
-                AppendLine(builder, $"case {className}.{RemoveInvalidChars(key)} : return \"{key}\";", tab);
-            }
-
-            AppendLine(builder, "}", --tab);
-            AppendLine(builder, "return null;", tab);
-            AppendLine(builder, "}", --tab);
-            AppendLine(builder, "}", --tab);
+            // AppendLine(builder, $"public static class {className}Extension", tab);
+            // AppendLine(builder, "{", tab++);
+            // AppendLine(builder, $"public static string ToPath(this {className} evalue)", tab);
+            // AppendLine(builder, "{", tab++);
+            //
+            // AppendLine(builder, "switch(evalue)", tab);
+            // AppendLine(builder, "{", tab++);
+            //
+            // //入力された定数とその値のペアを書き出していく
+            // foreach (var key in valueList)
+            // {
+            //     if (string.IsNullOrEmpty(key)) continue;
+            //     //数字だけのkeyだったらスルー
+            //     if (Regex.IsMatch(key, @"^[0-9]+$")) continue;
+            //     AppendLine(builder, $"case {className}.{RemoveInvalidChars(key)} : return \"{key}\";", tab);
+            // }
+            //
+            // AppendLine(builder, "}", --tab);
+            // AppendLine(builder, "return null;", tab);
+            // AppendLine(builder, "}", --tab);
+            // AppendLine(builder, "}", --tab);
             AppendLine(builder, "}", --tab);
 
             //書き出し、ファイル名はクラス名.cs

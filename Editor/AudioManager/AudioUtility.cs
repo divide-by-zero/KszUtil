@@ -3,7 +3,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
-namespace KszUtil.AudioManager.Editor
+namespace KszUtil.Utilities.Editor
 {
     public static class AudioUtility
     {

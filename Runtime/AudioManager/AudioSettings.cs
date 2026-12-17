@@ -5,7 +5,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace KszUtil.AudioManager
+namespace KszUtil.Utilities
 {
     [CreateAssetMenu]
     public class AudioSettings : ScriptableObject
@@ -42,12 +42,10 @@ namespace KszUtil.AudioManager
             //ディクショナリー初期化
             var registeredAudioDictionary = _registerSeDataList.Select(data => data.name).ToList();
 
-            var mono = UnityEditor.MonoScript.FromScriptableObject(this);
-            var path = UnityEditor.AssetDatabase.GetAssetPath(mono);
-            var folder = Path.GetDirectoryName(path);
+            var folder = Path.Combine(Application.dataPath, "Scripts", "Generated");
 
             //定数クラス作成
-            ConstantsClassCreator.Create("Utilities", "AudioEnum", "登録されたAudioClipを定数で管理するクラス", registeredAudioDictionary, folder);
+            ConstantsClassCreator.Create("KszUtil.Utilities", "AudioEnum", "登録されたAudioClipを定数で管理するクラス", registeredAudioDictionary, folder);
         }
 
         [ContextMenu("GenerateEnum")]

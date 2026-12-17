@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace KszUtil.AudioManager
+namespace KszUtil.Utilities
 {
     public class AudioManager
     {
@@ -61,7 +61,7 @@ namespace KszUtil.AudioManager
             Instance = this;
             foreach (var registerSeData in audioSettings.registeredSeDataList)
             {
-                RegisterSe(registerSeData.name, registerSeData.audioClip, registerSeData.volume, registerSeData.pitch, registerSeData.isLoop);
+                RegisterSe(registerSeData.name.ToLower(), registerSeData.audioClip, registerSeData.volume, registerSeData.pitch, registerSeData.isLoop);
             }
 
             for (var i = 0; i < audioSourceList.Length; ++i)
@@ -127,26 +127,25 @@ namespace KszUtil.AudioManager
             sndList.Add(name, snd);
         }
 
-        public void Play(AudioEnum name, float? volume = null, float? pitch = null)
-        {
-#pragma warning disable CS0612
-            Play(name.ToPath(), volume, pitch);
-#pragma warning restore CS0612
-        }
+//         public void Play(AudioEnum name, float? volume = null, float? pitch = null)
+//         {
+// #pragma warning disable CS0612
+//             Play(name.ToLower(), volume, pitch);
+// #pragma warning restore CS0612
+//         }
+//
+//         public void Stop(AudioEnum name)
+//         {
+// #pragma warning disable CS0612
+//             Stop(name);
+// #pragma warning restore CS0612
+//         }
 
-        public void Stop(AudioEnum name)
-        {
-#pragma warning disable CS0612
-            Stop(name.ToPath());
-#pragma warning restore CS0612
-        }
-
-        [Obsolete]
         public void Play(string name, float? volume = null, float? pitch = null)
         {
-            if (sndList.TryGetValue(name, out var snd) == false)
+            if (sndList.TryGetValue(name.ToLower(), out var snd) == false)
             {
-                Debug.LogWarning($"Target Sound Not Registered[{name}]");
+                Debug.LogWarning($"Target Sound Not Registered[{name.ToLower()}]");
                 return; //その名前登録されてない
             }
 
@@ -164,7 +163,6 @@ namespace KszUtil.AudioManager
             Play(snd.audioSource, snd.clip, volume ?? snd.volume, pitch ?? snd.pitch, snd.isLoop);
         }
 
-        [Obsolete]
         public void Stop(string name)
         {
             if (sndList.ContainsKey(name) == false)
@@ -205,7 +203,7 @@ namespace KszUtil.AudioManager
 
         private AudioSource GetEmptyAudioSource()
         {
-            return audioSourceList.FirstOrDefault(source => source?.isPlaying == false);
+            return audioSourceList.FirstOrDefault(source => source?.isPlaying == false || source?.clip == null);
         }
 
         public AudioPlayer AudioBgmPlayers { get; set; }
@@ -228,12 +226,23 @@ namespace KszUtil.AudioManager
             AudioBgmPlayers = mainAuidioPlayer;
         }
 
-        public void SetVolume(AudioEnum audioEnum, float f)
+        public void SetVolume(string path, float f)
         {
-            if (sndList.TryGetValue(audioEnum.ToPath(), out var soundFormat))
+            if (sndList.TryGetValue(path, out var soundFormat))
             {
                 soundFormat.volume = f;
             }
+        }
+
+        public void PlayBGM(string name)
+        {
+            if (sndList.TryGetValue(name.ToLower(), out var snd) == false)
+            {
+                Debug.LogWarning($"Target Sound Not Registered[{name}]");
+                return; //その名前登録されてない
+            }
+
+            PlayBGM(snd.clip, snd.isLoop);
         }
     }
 }

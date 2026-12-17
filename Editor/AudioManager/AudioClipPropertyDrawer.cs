@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace KszUtil.AudioManager.Editor
+namespace KszUtil.Utilities.Editor
 {
     [CustomPropertyDrawer(typeof(AudioClip))]
     public class AudioClipPropertyDrawer : PropertyDrawer
