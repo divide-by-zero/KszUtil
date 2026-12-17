@@ -1,14 +1,14 @@
 using System.Linq;
-using Cinemachine;
+using Unity.Cinemachine;
 using UnityEngine;
 namespace KszUtil
 {
     public class CinemachineCameraSwitcher : MonoBehaviour
     {
-        private CinemachineVirtualCamera[] _wellkownCameras;
+        private CinemachineVirtualCameraBase[] _wellkownCameras;
         public void Start()
         {
-            _wellkownCameras = this.GetComponentsInChildren<CinemachineVirtualCamera>();
+            _wellkownCameras = this.GetComponentsInChildren<CinemachineVirtualCameraBase>();
             this.ChangeCamera(0);
         }
 
@@ -21,7 +21,7 @@ namespace KszUtil
         ///     指定したカメラだけを有効化（他管理カメラを無効化)
         /// </summary>
         /// <param name="targetCame"></param>
-        public void ChangeCamera(CinemachineVirtualCamera targetCame)
+        public void ChangeCamera(CinemachineVirtualCameraBase targetCame)
         {
             foreach (var camera in _wellkownCameras)
             {

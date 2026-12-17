@@ -2,7 +2,7 @@
     "name": "KszUtil",
     "rootNamespace": "",
     "references": [
-        "Cinemachine",
+        "Unity.Cinemachine",
         "UniRx",
         "UniTask",
         "UniTask.DOTween",
